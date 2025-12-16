@@ -168,7 +168,7 @@ export default function MyBookings({ student, bookings, allBookings, onCancelBoo
 
       <main className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-8">
-          <h1 className="text-gray-900 mb-2">My Bookings</h1>
+          <h1 className="text-3xl font-semibold text-gray-900 mb-2">My Bookings</h1>
           <p className="text-gray-600">
             View and manage your kitchen reservations
           </p>
