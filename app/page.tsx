@@ -11,18 +11,13 @@ export default function Home() {
 
         <div className="flex gap-3">
           <Link
-            href="/resources"
+            href="/book-a-resource"
             className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
           >
             Book a Resource
           </Link>
 
-          <Link
-            href="/bookings"
-            className="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition"
-          >
-            My Bookings
-          </Link>
+
         </div>
       </div>
     </main>
