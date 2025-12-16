@@ -1,25 +1,70 @@
 import Link from "next/link";
+import { ChefHat, Calendar, Book } from "lucide-react";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gray-50">
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <h1 className="text-3xl font-semibold text-gray-900 mb-2">Dashboard</h1>
-        <p className="text-gray-600 mb-8">
-          Book kitchen resources and manage your reservations
-        </p>
-
-        <div className="flex gap-3">
-          <Link
-            href="/book-a-resource"
-            className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
-          >
-            Book a Resource
-          </Link>
-
-
+    <div className="min-h-screen bg-gray-100">
+      <header className="bg-white shadow-sm">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center gap-4">
+          <ChefHat className="w-8 h-8 text-indigo-600" />
+          <h1 className="text-2xl font-bold text-gray-900">KitchenPeace</h1>
         </div>
-      </div>
-    </main>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-6 py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
+            Welcome to Your Kitchen Booking System
+          </h2>
+          <p className="text-lg text-gray-600">
+            Easily book and manage kitchen resources for your culinary needs.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Book a Resource Card */}
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div className="p-8">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="bg-indigo-100 p-3 rounded-full">
+                  <Calendar className="w-8 h-8 text-indigo-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900">Book a Resource</h3>
+              </div>
+              <p className="text-gray-600 mb-6">
+                Find and reserve available kitchen resources like stoves, ovens, or the entire kitchen.
+              </p>
+              <Link
+                href="/book-a-resource"
+                className="inline-block w-full text-center px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition"
+              >
+                Start Booking
+              </Link>
+            </div>
+          </div>
+
+          {/* My Bookings Card */}
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div className="p-8">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="bg-purple-100 p-3 rounded-full">
+                  <Book className="w-8 h-8 text-purple-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900">My Bookings</h3>
+              </div>
+              <p className="text-gray-600 mb-6">
+                View, manage, or cancel your existing bookings and see your reservation history.
+              </p>
+              <Link
+                href="/my-bookings"
+                className="inline-block w-full text-center px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition"
+              >
+                View My Bookings
+              </Link>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }
