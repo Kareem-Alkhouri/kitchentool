@@ -1,0 +1,170 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Calendar, Clock } from "lucide-react";
+import type { Resource } from "../lib/types";
+
+const DURATIONS_MIN = [10, 15, 30, 45, 60, 90, 120, 180];
+
+function formatMin(min: number) {
+  if (min < 60) return `${min} min`;
+  if (min === 60) return "1 hour";
+  if (min === 90) return "1.5 hours";
+  if (min % 60 === 0) return `${min / 60} hours`;
+  return `${Math.floor(min / 60)}h ${min % 60}min`;
+}
+
+function generateTimes(stepMin = 15) {
+  const times: string[] = [];
+  for (let h = 6; h <= 23; h++) {
+    for (let m = 0; m < 60; m += stepMin) {
+      const hh = String(h).padStart(2, "0");
+      const mm = String(m).padStart(2, "0");
+      times.push(`${hh}:${mm}`);
+    }
+  }
+  return times;
+}
+
+export default function BookingForm({ resource }: { resource: Resource }) {
+  const today = new Date().toISOString().slice(0, 10);
+
+  const [date, setDate] = useState(today);
+  const [durationMin, setDurationMin] = useState(60);
+  const [customMin, setCustomMin] = useState<string>("");
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+
+  // Exempel-regel: spis = 60 min, hela köket = 180 min (valfritt)
+  const allowedDurations = useMemo(() => {
+    if (resource === "entire-kitchen") return [180];
+    if (resource.startsWith("stove")) return [60];
+    return DURATIONS_MIN;
+  }, [resource]);
+
+  const times = useMemo(() => generateTimes(15), []);
+
+  const effectiveDuration = useMemo(() => {
+    const c = Number(customMin);
+    if (customMin.trim() !== "" && Number.isFinite(c) && c > 0) return c;
+    return durationMin;
+  }, [customMin, durationMin]);
+
+  return (
+    <div className="space-y-6">
+      {/* Select Date */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center gap-2 text-gray-900 mb-4">
+          <Calendar className="w-5 h-5" />
+          <h3 className="font-medium">Select Date</h3>
+        </div>
+
+        <input
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+
+      {/* Select Duration */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center gap-2 text-gray-900 mb-4">
+          <Clock className="w-5 h-5" />
+          <h3 className="font-medium">Select Duration</h3>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {allowedDurations.map((min) => {
+            const active = effectiveDuration === min && customMin.trim() === "";
+            return (
+              <button
+                key={min}
+                type="button"
+                onClick={() => {
+                  setCustomMin("");
+                  setDurationMin(min);
+                }}
+                className={`border rounded-lg px-4 py-3 transition ${
+                  active
+                    ? "border-indigo-500 bg-indigo-50 text-indigo-700"
+                    : "border-gray-300 hover:bg-gray-50"
+                }`}
+              >
+                {formatMin(min)}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Custom minutes */}
+        <div className="mt-5 flex flex-col md:flex-row md:items-center gap-3">
+          <label className="text-gray-900 font-medium w-full md:w-auto">
+            Custom (minutes):
+          </label>
+          <input
+            value={customMin}
+            onChange={(e) => setCustomMin(e.target.value.replace(/[^\d]/g, ""))}
+            placeholder="e.g., 25"
+            className="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+      </div>
+
+      {/* Available Time Slots */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="flex items-center justify-between gap-4 mb-4">
+          <div className="flex items-center gap-2 text-gray-900">
+            <Clock className="w-5 h-5" />
+            <h3 className="font-medium">Available Time Slots</h3>
+          </div>
+          <div className="text-gray-600">
+            Duration: <span className="font-medium">{formatMin(effectiveDuration)}</span>
+          </div>
+        </div>
+
+        <div className="max-h-56 overflow-auto pr-2">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
+            {times.map((t) => {
+              const active = selectedTime === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setSelectedTime(t)}
+                  className={`border rounded-lg px-4 py-3 transition ${
+                    active
+                      ? "border-indigo-500 bg-indigo-50 text-indigo-700"
+                      : "border-gray-300 hover:bg-gray-50"
+                  }`}
+                >
+                  {t}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-6 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => setSelectedTime(null)}
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition"
+          >
+            Clear
+          </button>
+          <button
+            type="button"
+            disabled={!selectedTime}
+            className="px-4 py-2 bg-indigo-600 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-indigo-700 transition"
+          >
+            Confirm booking
+          </button>
+        </div>
+
+        <p className="text-xs text-gray-500 mt-3">
+          (UI only) Selected: {date} {selectedTime ?? "--:--"} for {formatMin(effectiveDuration)}
+        </p>
+      </div>
+    </div>
+  );
+}
