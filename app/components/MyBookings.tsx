@@ -4,13 +4,14 @@ import { ArrowLeft, Calendar, Clock, Trash2, Flame, ChefHat, Microwave, AlertTri
 import type { Student, Booking, Resource } from "../lib/types";
 import { useState } from 'react';
 
+import Link from 'next/link';
+
 interface MyBookingsProps {
   student: Student;
   bookings: Booking[];
   allBookings: Booking[];
   onCancelBooking: (bookingId: string) => void;
   onUpdateBooking: (bookingId: string, updates: Partial<Booking>) => void;
-  onBack: () => void;
 }
 
 const RESOURCE_NAMES: Record<Resource, string> = {
@@ -23,7 +24,7 @@ const RESOURCE_NAMES: Record<Resource, string> = {
 };
 
 
-export default function MyBookings({ student, bookings, allBookings, onCancelBooking, onUpdateBooking, onBack }: MyBookingsProps) {
+export default function MyBookings({ student, bookings, allBookings, onCancelBooking, onUpdateBooking }: MyBookingsProps) {
   const [cancellingId, setCancellingId] = useState<string | null>(null);
   const [reportingBookingId, setReportingBookingId] = useState<string | null>(null);
 
@@ -154,15 +155,12 @@ export default function MyBookings({ student, bookings, allBookings, onCancelBoo
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200 px-6 py-4">
-        <div className="max-w-4xl mx-auto">
-          <button
-            onClick={onBack}
-            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition"
-          >
+      <header className="bg-white shadow-sm">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center gap-4">
+          <Link href="/" className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition">
             <ArrowLeft className="w-5 h-5" />
             Back to Dashboard
-          </button>
+          </Link>
         </div>
       </header>
 

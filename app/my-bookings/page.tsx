@@ -61,10 +61,6 @@ export default function MyBookingsPage() {
     console.log("Update booking:", bookingId, updates);
   };
 
-  const handleBack = () => {
-    router.push("/");
-  };
-
   return (
     <MyBookings
       student={mockStudent}
@@ -72,7 +68,6 @@ export default function MyBookingsPage() {
       allBookings={mockBookings}
       onCancelBooking={handleCancelBooking}
       onUpdateBooking={handleUpdateBooking}
-      onBack={handleBack}
     />
   );
 }
