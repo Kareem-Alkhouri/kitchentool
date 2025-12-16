@@ -9,7 +9,7 @@ const DURATIONS_MIN = [10, 15, 30, 45, 60, 90, 120, 180];
 function formatMin(min: number) {
   if (min < 60) return `${min} min`;
   if (min === 60) return "1 hour";
-  if (min === 90) return "1.5 hours";
+  if (min === 90) return "1h 30min";
   if (min % 60 === 0) return `${min / 60} hours`;
   return `${Math.floor(min / 60)}h ${min % 60}min`;
 }
@@ -36,8 +36,8 @@ export default function BookingForm({ resource }: { resource: Resource }) {
 
   // Exempel-regel: spis = 60 min, hela köket = 180 min (valfritt)
   const allowedDurations = useMemo(() => {
-    if (resource === "entire-kitchen") return [180];
-    if (resource.startsWith("stove")) return [60];
+    if (resource === "entire-kitchen") return [60, 90, 120, 150, 180 ];
+    if (resource.startsWith("stove")) return [10, 30, 60, 120, 150];
     return DURATIONS_MIN;
   }, [resource]);
 
@@ -52,7 +52,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
   return (
     <div className="space-y-6">
       {/* Select Date */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white rounded-xl text-black shadow-sm border border-gray-200 p-6">
         <div className="flex items-center gap-2 text-gray-900 mb-4">
           <Calendar className="w-5 h-5" />
           <h3 className="font-medium">Select Date</h3>
@@ -85,10 +85,11 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                   setDurationMin(min);
                 }}
                 className={`border rounded-lg px-4 py-3 transition ${
-                  active
-                    ? "border-indigo-500 bg-indigo-50 text-indigo-700"
-                    : "border-gray-300 hover:bg-gray-50"
-                }`}
+                active
+                ? "border-indigo-500 bg-indigo-50 text-black"
+                : "border-gray-300 text-gray-900 hover:bg-gray-50"
+            }`}
+
               >
                 {formatMin(min)}
               </button>
@@ -105,7 +106,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
             value={customMin}
             onChange={(e) => setCustomMin(e.target.value.replace(/[^\d]/g, ""))}
             placeholder="e.g., 25"
-            className="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="flex-1 border border-gray-300 text-black rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
       </div>
@@ -117,7 +118,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
             <Clock className="w-5 h-5" />
             <h3 className="font-medium">Available Time Slots</h3>
           </div>
-          <div className="text-gray-600">
+          <div className="text-black">
             Duration: <span className="font-medium">{formatMin(effectiveDuration)}</span>
           </div>
         </div>
@@ -133,8 +134,8 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                   onClick={() => setSelectedTime(t)}
                   className={`border rounded-lg px-4 py-3 transition ${
                     active
-                      ? "border-indigo-500 bg-indigo-50 text-indigo-700"
-                      : "border-gray-300 hover:bg-gray-50"
+                      ? "border-indigo-500 bg-indigo-50 text-black"
+                      : "border-gray-300 text-black hover:bg-gray-50"
                   }`}
                 >
                   {t}
@@ -148,7 +149,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
           <button
             type="button"
             onClick={() => setSelectedTime(null)}
-            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition"
+            className="px-4 py-2 border border-gray-300 text-black rounded-lg hover:bg-gray-50 transition"
           >
             Clear
           </button>
@@ -161,7 +162,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
           </button>
         </div>
 
-        <p className="text-xs text-gray-500 mt-3">
+        <p className="text-xs text-black-500 mt-3">
           (UI only) Selected: {date} {selectedTime ?? "--:--"} for {formatMin(effectiveDuration)}
         </p>
       </div>

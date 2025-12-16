@@ -74,7 +74,21 @@ export default function ResourceSelection({
               <span>1 hour slots</span>
             </div>
           </button>
-
+             {/* oven 1 */}
+          <button
+            onClick={() => onSelectResource("oven-1")}
+            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-indigo-300 transition text-left group"
+          >
+            <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-orange-200 transition">
+              <Flame className="w-8 h-8 text-orange-600" />
+            </div>
+            <h3 className="text-gray-900 mb-2 font-medium">oven 1</h3>
+            
+            <div className="flex items-center gap-2 text-indigo-600">
+              <Calendar className="w-4 h-4" />
+              <span>1 hour slots</span>
+            </div>
+          </button>
           {/* Entire Kitchen */}
           <button
             onClick={() => onSelectResource("entire-kitchen")}
