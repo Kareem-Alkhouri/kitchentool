@@ -28,7 +28,7 @@ export default function MyBookings() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // ✅ Körs bara i browsern → ingen hydration mismatch
+  //  Körs bara i browsern → ingen hydration mismatch
   useEffect(() => {
     const existing = localStorage.getItem("userId");
     if (existing) {
@@ -88,7 +88,7 @@ export default function MyBookings() {
         </button>
       </div>
 
-      {/* ✅ Rendera inte userId förrän den finns */}
+      {/*Rendera inte userId förrän den finns */}
       {userId ? (
         <p className="text-xs text-gray-600 mb-4">
           Your userId (local): <span className="font-mono">{userId}</span>

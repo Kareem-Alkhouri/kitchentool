@@ -10,7 +10,7 @@ type Booking = {
   userId: string;
 };
 
-// ⚠️ ligger bara i minnet (försvinner när servern startas om)
+//ligger bara i minnet (försvinner när servern startas om)
 let BOOKINGS: Booking[] = [];
 
 export async function GET(req: Request) {
@@ -20,13 +20,13 @@ export async function GET(req: Request) {
   const date = searchParams.get("date");
   const userId = searchParams.get("userId");
 
-  // ✅ HÄMTA "MINA BOKNINGAR"
+  // HÄMTA "MINA BOKNINGAR"
   if (userId) {
     const mine = BOOKINGS.filter((b) => b.userId === userId);
     return NextResponse.json({ bookings: mine });
   }
 
-  // ✅ HÄMTA BOKNINGAR FÖR DAG + RESOURCE
+  // HÄMTA BOKNINGAR FÖR DAG + RESOURCE
   if (resourceId && date) {
     const dayStart = new Date(`${date}T00:00:00`).getTime();
     const dayEnd = new Date(`${date}T23:59:59`).getTime();
