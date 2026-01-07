@@ -1,25 +1,25 @@
 import Link from "next/link";
+import MyBookings from "./components/MyBookings";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gray-50">
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <h1 className="text-3xl font-semibold text-gray-900 mb-2">Dashboard</h1>
-        <p className="text-gray-600 mb-8">
-          Book kitchen resources and manage your reservations
-        </p>
+    <main className="max-w-5xl mx-auto px-6 py-12">
+      <h1 className="text-5xl font-bold text-black">Dashboard</h1>
+      <p className="text-gray-700 mt-3">
+        Book kitchen resources and manage your reservations
+      </p>
 
-        <div className="flex gap-3">
-          <Link
-            href="/book-a-resource"
-            className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
-          >
-            Book a Resource
-          </Link>
-
-
-        </div>
+      <div className="mt-8">
+        <Link
+          href="/book-a-resource"
+          className="inline-flex items-center justify-center px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+        >
+          Book a Resource
+        </Link>
       </div>
+
+      {/*HÄR VISAS “MY BOOKINGS” */}
+      <MyBookings />
     </main>
   );
 }
