@@ -3,6 +3,10 @@
 import { useMemo, useState } from "react";
 import { Calendar, Clock } from "lucide-react";
 import type { Resource } from "../lib/types";
+import { getCurrentUser } from "../lib/storage";
+import { addBooking, generateId } from "../lib/storage";
+import Toast from "./Toast";
+import { useRouter } from "next/navigation";
 
 const DURATIONS_MIN = [10, 15, 30, 45, 60, 90, 120, 180];
 
@@ -26,13 +30,25 @@ function generateTimes(stepMin = 15) {
   return times;
 }
 
+function toLabel(t: string) {
+  const [hh, mm] = t.split(":").map(Number);
+  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+}
+
+function timeToMinutes(t: string) {
+  const [hh, mm] = t.split(":").map(Number);
+  return hh * 60 + mm;
+}
+
 export default function BookingForm({ resource }: { resource: Resource }) {
   const today = new Date().toISOString().slice(0, 10);
 
   const [date, setDate] = useState(today);
   const [durationMin, setDurationMin] = useState(60);
   const [customMin, setCustomMin] = useState<string>("");
+  const [customTime, setCustomTime] = useState<string>("");
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   // Exempel-regel: spis = 60 min, hela köket = 180 min (valfritt)
   const allowedDurations = useMemo(() => {
@@ -41,7 +57,16 @@ export default function BookingForm({ resource }: { resource: Resource }) {
     return DURATIONS_MIN;
   }, [resource]);
 
-  const times = useMemo(() => generateTimes(15), []);
+  // step 30min and limit to 08:00-20:00
+  const times = useMemo(
+    () =>
+      generateTimes(30).filter((t) => {
+        const hour = Number(t.slice(0, 2));
+        return hour >= 8 && hour <= 20;
+      }),
+    []
+  );
+  const router = useRouter();
 
   const effectiveDuration = useMemo(() => {
     const c = Number(customMin);
@@ -124,24 +149,62 @@ export default function BookingForm({ resource }: { resource: Resource }) {
         </div>
 
         <div className="max-h-56 overflow-auto pr-2">
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {times.map((t) => {
               const active = selectedTime === t;
+              const startMin = timeToMinutes(t);
+              const endMin = startMin + effectiveDuration;
+              const fitsInDay = endMin <= 24 * 60;
+              const isPast = date === today && startMin <= new Date().getHours() * 60 + new Date().getMinutes();
+              const disabled = !fitsInDay || isPast;
+
               return (
                 <button
                   key={t}
                   type="button"
-                  onClick={() => setSelectedTime(t)}
+                  onClick={() => !disabled && setSelectedTime(t)}
+                  aria-pressed={active}
+                  aria-disabled={disabled}
+                  title={disabled ? (isPast ? "Past time" : "Does not fit duration") : toLabel(t)}
                   className={`border rounded-lg px-4 py-3 transition ${
                     active
                       ? "border-indigo-500 bg-indigo-50 text-black"
+                      : disabled
+                      ? "border-gray-200 text-gray-400 cursor-not-allowed bg-gray-50"
                       : "border-gray-300 text-black hover:bg-gray-50"
                   }`}
                 >
-                  {t}
+                  {toLabel(t)}
                 </button>
               );
             })}
+          </div>
+
+          <div className="mt-4 flex items-center gap-3">
+            <label className="text-gray-900 font-medium">Custom time:</label>
+            <input
+              type="time"
+              value={customTime}
+              onChange={(e) => {
+                const val = e.target.value;
+                setCustomTime(val);
+                if (!val) {
+                  setSelectedTime(null);
+                  return;
+                }
+                const startMin = timeToMinutes(val);
+                const endMin = startMin + effectiveDuration;
+                const fitsInDay = endMin <= 24 * 60;
+                const isPast = date === today && startMin <= new Date().getHours() * 60 + new Date().getMinutes();
+                if (fitsInDay && !isPast) setSelectedTime(val);
+                else {
+                  setSelectedTime(null);
+                  setToast("Custom time not available");
+                }
+              }}
+              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <span className="text-sm text-gray-500">(HH:MM)</span>
           </div>
         </div>
 
@@ -156,6 +219,39 @@ export default function BookingForm({ resource }: { resource: Resource }) {
           <button
             type="button"
             disabled={!selectedTime}
+            onClick={() => {
+              const user = getCurrentUser();
+              if (!user) {
+                setToast("Please sign in first");
+                setTimeout(() => router.push("/login"), 700);
+                return;
+              }
+              if (!selectedTime) return;
+
+              const [sh, sm] = selectedTime.split(":");
+              const start = `${sh}:${sm}`;
+              const startMin = timeToMinutes(start);
+              const endMin = startMin + effectiveDuration;
+              const eh = String(Math.floor(endMin / 60)).padStart(2, "0");
+              const em = String(endMin % 60).padStart(2, "0");
+              const end = `${eh}:${em}`;
+
+              const booking = {
+                id: generateId(),
+                studentId: user.id,
+                studentName: user.name,
+                resource,
+                date,
+                startTime: start,
+                endTime: end,
+                duration: Math.round(effectiveDuration / 60 * 100) / 100,
+                cleanlinessReported: false,
+              };
+
+              addBooking(booking as any);
+              setToast("Booking saved");
+              setTimeout(() => router.push("/my-bookings"), 700);
+            }}
             className="px-4 py-2 bg-indigo-600 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-indigo-700 transition"
           >
             Confirm booking
@@ -165,7 +261,10 @@ export default function BookingForm({ resource }: { resource: Resource }) {
         <p className="text-xs text-black-500 mt-3">
           (UI only) Selected: {date} {selectedTime ?? "--:--"} for {formatMin(effectiveDuration)}
         </p>
+      <Toast message={toast} onClose={() => setToast(null)} />
       </div>
     </div>
   );
 }
+
+// CompactTimes removed; replaced by direct grid + custom time input in BookingForm

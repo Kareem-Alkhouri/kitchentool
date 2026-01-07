@@ -1,71 +1,43 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import MyBookings from "../components/MyBookings";
 import type { Booking, Student } from "../lib/types";
-
-// Mock data, replace with actual data fetching
-const mockStudent: Student = {
-  id: "123",
-  name: "John Doe",
-};
-
-const mockBookings: Booking[] = [
-  {
-    id: "1",
-    studentId: "123",
-    studentName: "John Doe",
-    resource: "stove-1",
-    date: "2025-12-20",
-    startTime: "10:00",
-    endTime: "11:00",
-    duration: 1,
-    cleanlinessReported: false,
-  },
-  {
-    id: "2",
-    studentId: "123",
-    studentName: "John Doe",
-    resource: "entire-kitchen",
-    date: "2025-12-22",
-    startTime: "14:00",
-    endTime: "17:00",
-    duration: 3,
-    cleanlinessReported: true,
-    wasClean: true,
-  },
-  {
-    id: "3",
-    studentId: "456",
-    studentName: "Jane Smith",
-    resource: "stove-1",
-    date: "2025-12-20",
-    startTime: "09:00",
-    endTime: "10:00",
-    duration: 1,
-    cleanlinessReported: true,
-    wasClean: true,
-  },
-];
+import { getCurrentUser, getAllBookings, removeBooking, updateBooking } from "../lib/storage";
 
 export default function MyBookingsPage() {
   const router = useRouter();
+  const [user, setUser] = useState<Student | null>(null);
+  const [all, setAll] = useState<Booking[]>([]);
+
+  useEffect(() => {
+    const u = getCurrentUser();
+    if (!u) {
+      router.push("/login");
+      return;
+    }
+    setUser(u);
+    setAll(getAllBookings());
+  }, [router]);
 
   const handleCancelBooking = (bookingId: string) => {
-    // Implement booking cancellation logic
-    console.log("Cancel booking:", bookingId);
+    removeBooking(bookingId);
+    setAll(getAllBookings());
   };
 
   const handleUpdateBooking = (bookingId: string, updates: Partial<Booking>) => {
-    // Implement booking update logic
-    console.log("Update booking:", bookingId, updates);
+    updateBooking(bookingId, updates);
+    setAll(getAllBookings());
   };
+
+  if (!user) return null;
 
   return (
     <MyBookings
-      student={mockStudent}
-      bookings={mockBookings.filter((b) => b.studentId === mockStudent.id)}
-      allBookings={mockBookings}
+      student={user}
+      bookings={all.filter((b) => b.studentId === user.id)}
+      allBookings={all}
       onCancelBooking={handleCancelBooking}
       onUpdateBooking={handleUpdateBooking}
     />

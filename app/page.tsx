@@ -4,13 +4,6 @@ import { ChefHat, Calendar, Book } from "lucide-react";
 export default function Home() {
   return (
     <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow-sm">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center gap-4">
-          <ChefHat className="w-8 h-8 text-indigo-600" />
-          <h1 className="text-2xl font-bold text-gray-900">KitchenPeace</h1>
-        </div>
-      </header>
-
       <main className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
