@@ -49,8 +49,8 @@ export default function Home() {
           <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
             <div className="p-8">
               <div className="flex items-center gap-4 mb-4">
-                <div className="bg-blue-100 p-3 rounded-full">
-                  <Calendar className="w-8 h-8 text-blue-600" />
+                <div className="bg-gray-100 p-3 rounded-full">
+                  <Calendar className="w-8 h-8 text-black" />
                 </div>
                 <h3 className="text-2xl font-bold text-black">Book a Resource</h3>
               </div>
@@ -59,7 +59,7 @@ export default function Home() {
               </p>
               <Link
                 href="/book-a-resource"
-                className="inline-block w-full text-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
+                className="inline-block w-full text-center px-6 py-3 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 transition"
               >
                 Start Booking
               </Link>
