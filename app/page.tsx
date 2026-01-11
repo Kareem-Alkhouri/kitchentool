@@ -24,7 +24,7 @@ export default function Home() {
       <header className="bg-white shadow-sm">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <ChefHat className="w-8 h-8 text-black" />
+            <ChefHat className="w-8 h-8 text-blue-600" />
             <h1 className="text-2xl font-bold text-gray-900">KitchenPeace</h1>
           </div>
           {user && (
