@@ -72,8 +72,8 @@ import Header from "./components/Header";
           <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
             <div className="p-8">
               <div className="flex items-center gap-4 mb-4">
-                <div className="bg-gray-100 p-3 rounded-full">
-                  <Book className="w-8 h-8 text-black" />
+                <div className="bg-green-100 p-3 rounded-full">
+                  <Book className="w-8 h-8 text-green-600" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900">My Bookings</h3>
               </div>
