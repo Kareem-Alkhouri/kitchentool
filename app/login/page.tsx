@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { setCurrentUser } from "../lib/storage";
+import { getCurrentUser, setCurrentUser } from "../lib/storage";
 import { ChefHat } from "lucide-react";
 import Toast from "../components/Toast";
 
@@ -11,6 +11,12 @@ export default function LoginPage() {
   const [name, setName] = useState("");
   const [id, setId] = useState("");
   const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (getCurrentUser()) {
+      router.push("/my-bookings");
+    }
+  }, [router]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
