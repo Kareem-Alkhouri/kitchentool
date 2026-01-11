@@ -5,6 +5,7 @@ import { ChefHat, Calendar, Book, LogOut } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getCurrentUser, clearCurrentUser } from "./lib/storage";
 import { useRouter } from "next/navigation";
+import Header from "./components/Header";
 
 export default function Home() {
   const [user, setUser] = useState(null);
@@ -19,8 +20,6 @@ export default function Home() {
     router.push("/login");
   };
 
-import Header from "./components/Header";
-// ...
   return (
     <div className="min-h-screen bg-gray-100">
       <Header>
@@ -34,7 +33,6 @@ import Header from "./components/Header";
           </button>
         )}
       </Header>
-//...
 
       <main className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
