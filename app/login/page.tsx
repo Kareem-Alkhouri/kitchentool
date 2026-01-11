@@ -19,7 +19,7 @@ export default function LoginPage() {
       return;
     }
     setCurrentUser({ id: id.trim(), name: name.trim() });
-    router.push("/");
+    router.push("/my-bookings");
   };
 
   return (
