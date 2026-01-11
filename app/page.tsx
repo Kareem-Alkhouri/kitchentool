@@ -54,8 +54,8 @@ export default function Home() {
           <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
             <div className="p-8">
               <div className="flex items-center gap-4 mb-4">
-                <div className="bg-indigo-100 p-3 rounded-full">
-                  <Calendar className="w-8 h-8 text-indigo-600" />
+                <div className="bg-blue-100 p-3 rounded-full">
+                  <Calendar className="w-8 h-8 text-blue-600" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900">Book a Resource</h3>
               </div>
@@ -64,7 +64,7 @@ export default function Home() {
               </p>
               <Link
                 href="/book-a-resource"
-                className="inline-block w-full text-center px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition"
+                className="inline-block w-full text-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
               >
                 Start Booking
               </Link>
@@ -75,8 +75,8 @@ export default function Home() {
           <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
             <div className="p-8">
               <div className="flex items-center gap-4 mb-4">
-                <div className="bg-purple-100 p-3 rounded-full">
-                  <Book className="w-8 h-8 text-purple-600" />
+                <div className="bg-green-100 p-3 rounded-full">
+                  <Book className="w-8 h-8 text-green-600" />
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900">My Bookings</h3>
               </div>
@@ -85,7 +85,7 @@ export default function Home() {
               </p>
               <Link
                 href="/my-bookings"
-                className="inline-block w-full text-center px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition"
+                className="inline-block w-full text-center px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition"
               >
                 View My Bookings
               </Link>
