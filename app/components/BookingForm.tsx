@@ -224,10 +224,23 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                 const endMin = startMin + effectiveDuration;
                 const fitsInDay = endMin <= 24 * 60;
                 const isPast = date === today && startMin <= new Date().getHours() * 60 + new Date().getMinutes();
-                if (fitsInDay && !isPast) setSelectedTime(val);
-                else {
+                const isBooked = isSlotBooked(
+                  allBookings,
+                  resource,
+                  date,
+                  startMin,
+                  endMin
+                );
+
+                if (fitsInDay && !isPast && !isBooked) {
+                  setSelectedTime(val);
+                } else {
                   setSelectedTime(null);
-                  setToast("Custom time not available");
+                  if (isBooked) {
+                    setToast("This time slot is already booked.");
+                  } else {
+                    setToast("Custom time not available");
+                  }
                 }
               }}
               className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
