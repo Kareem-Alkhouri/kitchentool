@@ -163,7 +163,7 @@ export default function MyBookings({ student, bookings, allBookings, onCancelBoo
           </div>
           <Link
             href="/"
-            className="flex items-center gap-2 text-black hover:text-blue-800 transition"
+            className="flex items-center gap-2 text-black hover:text-black transition"
           >
             <ArrowLeft className="w-5 h-5" />
             Back to Dashboard
