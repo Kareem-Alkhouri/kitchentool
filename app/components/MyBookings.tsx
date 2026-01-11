@@ -283,9 +283,9 @@ export default function MyBookings({ student, bookings, allBookings, onCancelBoo
           {upcomingBookings.length === 0 ? (
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
               <Calendar className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-              <p className="text-gray-600 mb-1">No upcoming bookings</p>
+              <p className="text-gray-600 mb-1">You have no bookings yet</p>
               <p className="text-gray-500">
-                Create a new booking from the dashboard
+                Create a new booking to get started.
               </p>
             </div>
           ) : (
