@@ -4,16 +4,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { setCurrentUser } from "../lib/storage";
 import { ChefHat } from "lucide-react";
+import Toast from "../components/Toast";
 
 export default function LoginPage() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [id, setId] = useState("");
+  const [toast, setToast] = useState<string | null>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !id.trim()) {
-      alert("Please provide name and id");
+      setToast("Please provide name and id");
       return;
     }
     setCurrentUser({ id: id.trim(), name: name.trim() });
@@ -46,6 +48,9 @@ export default function LoginPage() {
               onChange={(e) => setId(e.target.value)}
               className="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:ring-gray-500 focus:border-gray-500 sm:text-sm p-3"
             />
+            <p className="mt-2 text-sm text-gray-500">
+              This can be your student ID or your phone number.
+            </p>
           </div>
           <div>
             <button
@@ -57,6 +62,7 @@ export default function LoginPage() {
           </div>
         </form>
       </div>
+      <Toast message={toast} onClose={() => setToast(null)} />
     </div>
   );
 }

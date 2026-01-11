@@ -153,23 +153,20 @@ export default function MyBookings({ student, bookings, allBookings, onCancelBoo
     return `${wholeHours}h ${minutes}min`;
   };
 
+import Header from "./Header";
+// ...
   return (
     <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <ChefHat className="w-8 h-8 text-black" />
-            <h1 className="text-2xl font-bold text-gray-900">KitchenPeace</h1>
-          </div>
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-black hover:text-black transition"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            Back to Dashboard
-          </Link>
-        </div>
-      </header>
+      <Header>
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-black hover:text-gray-800 transition"
+        >
+          <ArrowLeft className="w-5 h-5" />
+          Back to Dashboard
+        </Link>
+      </Header>
+// ...
 
       <main className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-8">

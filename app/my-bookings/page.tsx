@@ -10,6 +10,7 @@ export default function MyBookingsPage() {
   const router = useRouter();
   const [user, setUser] = useState<Student | null>(null);
   const [all, setAll] = useState<Booking[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const u = getCurrentUser();
@@ -19,6 +20,7 @@ export default function MyBookingsPage() {
     }
     setUser(u);
     setAll(getAllBookings());
+    setLoading(false);
   }, [router]);
 
   const handleCancelBooking = (bookingId: string) => {
@@ -30,6 +32,14 @@ export default function MyBookingsPage() {
     updateBooking(bookingId, updates);
     setAll(getAllBookings());
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="text-2xl font-semibold">Loading...</div>
+      </div>
+    );
+  }
 
   if (!user) return null;
 

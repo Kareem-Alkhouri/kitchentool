@@ -19,25 +19,22 @@ export default function Home() {
     router.push("/login");
   };
 
+import Header from "./components/Header";
+// ...
   return (
     <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow-sm">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <ChefHat className="w-8 h-8 text-black" />
-            <h1 className="text-2xl font-bold text-gray-900">KitchenPeace</h1>
-          </div>
-          {user && (
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition"
-            >
-              <LogOut className="w-5 h-5" />
-              <span>Logout</span>
-            </button>
-          )}
-        </div>
-      </header>
+      <Header>
+        {user && (
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition"
+          >
+            <LogOut className="w-5 h-5" />
+            <span>Logout</span>
+          </button>
+        )}
+      </Header>
+//...
 
       <main className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
