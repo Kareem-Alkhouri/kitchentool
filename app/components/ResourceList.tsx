@@ -55,9 +55,12 @@ export default function ResourceList({ onSelectResource, selectedResource }: Res
   ];
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-3xl shadow-[0_20px_50px_rgba(244,114,182,0.15)] border border-rose-100 p-6">
       <div className="mb-4">
         <h2 className="text-3xl font-semibold text-gray-900">Select a Resource</h2>
+        <p className="text-sm text-gray-600 mt-1">
+          Pick an appliance to see tailored booking rules and available time slots.
+        </p>
       </div>
       <div className="space-y-4">
         {resources.map((resource) => (
@@ -65,20 +68,25 @@ export default function ResourceList({ onSelectResource, selectedResource }: Res
             key={resource.id}
             type="button"
             onClick={() => onSelectResource(resource.id)}
-            className={`w-full text-left p-4 border rounded-lg transition ${
+            aria-pressed={selectedResource === resource.id}
+            className={`w-full text-left p-4 border rounded-2xl transition ${
               selectedResource === resource.id
-                ? "border-indigo-500 bg-indigo-50"
-                : "border-gray-200 hover:border-indigo-300 hover:bg-gray-50"
+                ? "border-rose-300 bg-rose-50 shadow-inner"
+                : "border-rose-100 hover:border-rose-200 hover:bg-rose-50/60"
             }`}
           >
             <div className="flex items-center gap-4">
-              <div className={`w-16 h-16 rounded-full flex items-center justify-center ${selectedResource === resource.id ? 'bg-indigo-100' : 'bg-gray-100'}`}>
+              <div
+                className={`w-16 h-16 rounded-2xl flex items-center justify-center ${
+                  selectedResource === resource.id ? "bg-gradient-to-br from-rose-200 to-rose-100" : "bg-rose-50"
+                }`}
+              >
                 {resource.icon}
               </div>
               <div className="flex-1">
                 <h3 className="text-gray-900 font-medium">{resource.name}</h3>
                 <p className="text-gray-600 text-sm">{resource.description}</p>
-                <div className="flex items-center gap-2 text-indigo-600 text-sm mt-1">
+                <div className="flex items-center gap-2 text-rose-500 text-sm mt-1">
                   <Calendar className="w-4 h-4" />
                   <span>{resource.slots}</span>
                 </div>

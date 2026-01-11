@@ -10,6 +10,8 @@ import DayTimeline from "./timeLine";
 
 const DURATIONS_MIN = [10, 15, 30, 45, 60, 90, 120, 180];
 
+type RemoteBooking = { start: string; end: string };
+
 function formatMin(min: number) {
   if (min < 60) return `${min} min`;
   if (min === 60) return "1 hour";
@@ -29,6 +31,12 @@ const RANGES: Record<
   evening: { label: "Evening", openHour: 16, closeHour: 22 },
 };
 
+const RESOURCE_DURATION_RULES: Partial<Record<Resource, number[]>> = {
+  "entire-kitchen": [60, 90, 120, 150, 180],
+  "stove-1": [10, 30, 60, 120],
+  "stove-2": [10, 30, 60, 120],
+};
+
 export default function BookingForm({ resource }: { resource: Resource }) {
   const today = new Date().toISOString().slice(0, 10);
 
@@ -41,8 +49,9 @@ export default function BookingForm({ resource }: { resource: Resource }) {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  const [bookings, setBookings] = useState<{ start: string; end: string }[]>([]);
+  const [bookings, setBookings] = useState<RemoteBooking[]>([]);
 
   // enkel "userId" lokalt (för demo). Byt senare mot riktig auth.
   const userId =
@@ -54,8 +63,12 @@ export default function BookingForm({ resource }: { resource: Resource }) {
 
   // Exempel-regel: spis = 60 min, hela köket = 180 min
   const allowedDurations = useMemo(() => {
-    if ((resource as any) === "entire-kitchen") return [60, 90, 120, 150, 180];
-    if ((resource as any).startsWith?.("stove")) return [10, 30, 60, 120, 150];
+    if (RESOURCE_DURATION_RULES[resource]) {
+      return RESOURCE_DURATION_RULES[resource]!;
+    }
+    if (resource.startsWith("stove")) {
+      return [10, 30, 60, 120];
+    }
     return DURATIONS_MIN;
   }, [resource]);
 
@@ -67,6 +80,8 @@ export default function BookingForm({ resource }: { resource: Resource }) {
 
   async function loadBookings() {
     try {
+      setStatusMessage(null);
+      setError(null);
       const qs = new URLSearchParams({
         resourceId: String(resource),
         date,
@@ -76,9 +91,12 @@ export default function BookingForm({ resource }: { resource: Resource }) {
       if (!res.ok) throw new Error(`Failed to load bookings (${res.status})`);
 
       const data = await res.json();
-      setBookings((data.bookings ?? []).map((b: any) => ({ start: b.start, end: b.end })));
-    } catch (e: any) {
-      setError(e?.message ?? "Could not load bookings");
+      setBookings(
+        (data.bookings ?? []).map((b: RemoteBooking) => ({ start: b.start, end: b.end })),
+      );
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "Could not load bookings";
+      setError(message);
       setBookings([]);
     }
   }
@@ -93,6 +111,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
 
     setIsSubmitting(true);
     setError(null);
+    setStatusMessage(null);
 
     const start = new Date(`${date}T${selectedTime}:00`).toISOString();
     const end = new Date(
@@ -122,9 +141,10 @@ export default function BookingForm({ resource }: { resource: Resource }) {
       await loadBookings();
       setSelectedTime(null);
 
-      alert("Booking created!");
-    } catch (e: any) {
-      setError(e?.message ?? "Something went wrong");
+      setStatusMessage("Your booking is confirmed and logged below.");
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "Something went wrong";
+      setError(message);
     } finally {
       setIsSubmitting(false);
     }
@@ -135,7 +155,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
   return (
     <div className="space-y-6">
       {/* Select Date */}
-      <div className="bg-white rounded-xl text-black shadow-sm border border-gray-200 p-6">
+      <div className="bg-white/95 rounded-3xl text-black shadow-[0_15px_40px_rgba(244,114,182,0.1)] border border-rose-100 p-6">
         <div className="flex items-center gap-2 text-gray-900 mb-4">
           <Calendar className="w-5 h-5" />
           <h3 className="font-medium">Select Date</h3>
@@ -149,12 +169,12 @@ export default function BookingForm({ resource }: { resource: Resource }) {
             setSelectedTime(null);
             setError(null);
           }}
-          className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full border border-rose-200 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-rose-300"
         />
       </div>
 
       {/* Select Duration */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white/95 rounded-3xl shadow-[0_15px_40px_rgba(147,197,253,0.2)] border border-indigo-100 p-6">
         <div className="flex items-center gap-2 text-gray-900 mb-4">
           <Clock className="w-5 h-5" />
           <h3 className="font-medium">Select Duration</h3>
@@ -172,10 +192,10 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                   setDurationMin(min);
                   setSelectedTime(null);
                 }}
-                className={`border rounded-lg px-4 py-3 transition ${
+                className={`border rounded-2xl px-4 py-3 transition ${
                   active
-                    ? "border-indigo-500 bg-indigo-50 text-black"
-                    : "border-gray-300 text-gray-900 hover:bg-gray-50"
+                    ? "border-rose-400 bg-rose-50 text-rose-900"
+                    : "border-rose-100 text-gray-900 hover:bg-rose-50/60"
                 }`}
               >
                 {formatMin(min)}
@@ -194,13 +214,13 @@ export default function BookingForm({ resource }: { resource: Resource }) {
               setSelectedTime(null);
             }}
             placeholder="e.g., 25"
-            className="flex-1 border border-gray-300 text-black rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="flex-1 border border-indigo-200 text-black rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
         </div>
       </div>
 
       {/* Available Time Slots (Timeline) */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div className="bg-white/95 rounded-3xl shadow-[0_20px_60px_rgba(59,130,246,0.15)] border border-indigo-100 p-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
           <div className="flex items-center gap-2 text-gray-900">
             <Clock className="w-5 h-5" />
@@ -224,10 +244,10 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                   setRange(k);
                   setSelectedTime(null); // viktig: nollställ vald tid när man byter del av dagen
                 }}
-                className={`px-4 py-2 rounded-lg border transition ${
+                className={`px-4 py-2 rounded-full border transition ${
                   active
-                    ? "border-indigo-500 bg-indigo-50 text-black"
-                    : "border-gray-300 text-gray-900 hover:bg-gray-50"
+                    ? "border-indigo-400 bg-indigo-50 text-indigo-900"
+                    : "border-indigo-100 text-gray-900 hover:bg-indigo-50/60"
                 }`}
               >
                 {RANGES[k].label}
@@ -253,7 +273,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
           <button
             type="button"
             onClick={() => setSelectedTime(null)}
-            className="px-4 py-2 border border-gray-300 text-black rounded-lg hover:bg-gray-50 transition"
+            className="px-4 py-2 border border-rose-200 text-rose-700 rounded-full bg-white hover:bg-rose-50 transition"
           >
             Clear
           </button>
@@ -262,16 +282,24 @@ export default function BookingForm({ resource }: { resource: Resource }) {
             type="button"
             disabled={!selectedTime || isSubmitting}
             onClick={handleConfirm}
-            className="px-4 py-2 bg-indigo-600 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-indigo-700 transition"
+            className="px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed btn-minimal text-sm font-semibold"
           >
             {isSubmitting ? "Booking..." : "Confirm booking"}
           </button>
         </div>
 
-        {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-3 text-sm text-rose-600" role="alert">{error}</p>}
+        {statusMessage && (
+          <p className="mt-3 text-sm text-emerald-600" role="status">
+            {statusMessage}
+          </p>
+        )}
 
         <p className="text-xs text-black-500 mt-3">
           (UI only) Selected: {date} {selectedTime ?? "--:--"} for {formatMin(effectiveDuration)}
+        </p>
+        <p className="text-xs text-gray-500">
+          Need to adjust? Change the date, duration, or day part above and pick another free slot.
         </p>
       </div>
     </div>
