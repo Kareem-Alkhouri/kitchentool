@@ -51,7 +51,7 @@ export default function Home() {
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Book a Resource Card */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
             <div className="p-8">
               <div className="flex items-center gap-4 mb-4">
                 <div className="bg-blue-100 p-3 rounded-full">
@@ -72,7 +72,7 @@ export default function Home() {
           </div>
 
           {/* My Bookings Card */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
             <div className="p-8">
               <div className="flex items-center gap-4 mb-4">
                 <div className="bg-green-100 p-3 rounded-full">
