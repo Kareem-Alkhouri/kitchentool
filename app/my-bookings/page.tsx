@@ -19,8 +19,13 @@ export default function MyBookingsPage() {
       return;
     }
     setUser(u);
-    setAll(getAllBookings());
+    const allBookings = getAllBookings();
+    setAll(allBookings);
     setLoading(false);
+
+    if (allBookings.filter((b) => b.studentId === u.id).length === 0) {
+      router.push("/book-a-resource");
+    }
   }, [router]);
 
   const handleCancelBooking = (bookingId: string) => {
