@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Calendar, Clock } from "lucide-react";
 import type { Resource } from "../lib/types";
 import { getCurrentUser } from "../lib/storage";
-import { addBooking, generateId } from "../lib/storage";
+import { addBooking, generateId, getAllBookings } from "../lib/storage";
 import Toast from "./Toast";
 import { useRouter } from "next/navigation";
 
@@ -40,8 +40,29 @@ function timeToMinutes(t: string) {
   return hh * 60 + mm;
 }
 
+function isOverlapping(startA: number, endA: number, startB: number, endB: number) {
+  return startA < endB && endA > startB;
+}
+
+function isSlotBooked(
+  bookings: any[],
+  resource: Resource,
+  date: string,
+  startTime: number,
+  endTime: number
+) {
+  const overlapping = bookings.find((b) => {
+    if (b.resource !== resource || b.date !== date) return false;
+    const bStart = timeToMinutes(b.startTime);
+    const bEnd = timeToMinutes(b.endTime);
+    return isOverlapping(startTime, endTime, bStart, bEnd);
+  });
+  return !!overlapping;
+}
+
 export default function BookingForm({ resource }: { resource: Resource }) {
   const today = new Date().toISOString().slice(0, 10);
+  const allBookings = useMemo(() => getAllBookings(), []);
 
   const [date, setDate] = useState(today);
   const [durationMin, setDurationMin] = useState(60);
@@ -156,7 +177,14 @@ export default function BookingForm({ resource }: { resource: Resource }) {
               const endMin = startMin + effectiveDuration;
               const fitsInDay = endMin <= 24 * 60;
               const isPast = date === today && startMin <= new Date().getHours() * 60 + new Date().getMinutes();
-              const disabled = !fitsInDay || isPast;
+              const isBooked = isSlotBooked(
+                allBookings,
+                resource,
+                date,
+                startMin,
+                endMin
+              );
+              const disabled = !fitsInDay || isPast || isBooked;
 
               return (
                 <button
@@ -165,7 +193,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                   onClick={() => !disabled && setSelectedTime(t)}
                   aria-pressed={active}
                   aria-disabled={disabled}
-                  title={disabled ? (isPast ? "Past time" : "Does not fit duration") : toLabel(t)}
+                  title={disabled ? (isBooked ? "Already booked" : isPast ? "Past time" : "Does not fit duration") : toLabel(t)}
                   className={`border rounded-lg px-4 py-3 transition ${
                     active
                       ? "border-indigo-500 bg-indigo-50 text-black"
@@ -232,6 +260,12 @@ export default function BookingForm({ resource }: { resource: Resource }) {
               const start = `${sh}:${sm}`;
               const startMin = timeToMinutes(start);
               const endMin = startMin + effectiveDuration;
+
+              if (isSlotBooked(allBookings, resource, date, startMin, endMin)) {
+                setToast("This time slot is no longer available.");
+                return;
+              }
+
               const eh = String(Math.floor(endMin / 60)).padStart(2, "0");
               const em = String(endMin % 60).padStart(2, "0");
               const end = `${eh}:${em}`;
@@ -266,5 +300,6 @@ export default function BookingForm({ resource }: { resource: Resource }) {
     </div>
   );
 }
+
 
 // CompactTimes removed; replaced by direct grid + custom time input in BookingForm
