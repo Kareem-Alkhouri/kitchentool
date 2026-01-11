@@ -1,9 +1,44 @@
+"use client";
+
 import Link from "next/link";
-import { ChefHat, Calendar, Book } from "lucide-react";
+import { ChefHat, Calendar, Book, LogOut } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getCurrentUser, clearCurrentUser } from "./lib/storage";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const [user, setUser] = useState(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    setUser(getCurrentUser());
+  }, []);
+
+  const handleLogout = () => {
+    clearCurrentUser();
+    router.push("/login");
+  };
+
   return (
     <div className="min-h-screen bg-gray-100">
+      <header className="bg-white shadow-sm">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <ChefHat className="w-8 h-8 text-indigo-600" />
+            <h1 className="text-2xl font-bold text-gray-900">KitchenPeace</h1>
+          </div>
+          {user && (
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition"
+            >
+              <LogOut className="w-5 h-5" />
+              <span>Logout</span>
+            </button>
+          )}
+        </div>
+      </header>
+
       <main className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
