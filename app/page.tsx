@@ -36,7 +36,7 @@ export default function Home() {
 
       <main className="max-w-5xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
+          <h2 className="text-4xl font-extrabold text-black mb-4">
             Welcome to Your Kitchen Booking System
           </h2>
           <p className="text-lg text-gray-600">
@@ -52,7 +52,7 @@ export default function Home() {
                 <div className="bg-blue-100 p-3 rounded-full">
                   <Calendar className="w-8 h-8 text-blue-600" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900">Book a Resource</h3>
+                <h3 className="text-2xl font-bold text-black">Book a Resource</h3>
               </div>
               <p className="text-gray-600 mb-6">
                 Find and reserve available kitchen resources like stoves, ovens, or the entire kitchen.
@@ -73,7 +73,7 @@ export default function Home() {
                 <div className="bg-green-100 p-3 rounded-full">
                   <Book className="w-8 h-8 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900">My Bookings</h3>
+                <h3 className="text-2xl font-bold text-black">My Bookings</h3>
               </div>
               <p className="text-gray-600 mb-6">
                 View, manage, or cancel your existing bookings and see your reservation history.
