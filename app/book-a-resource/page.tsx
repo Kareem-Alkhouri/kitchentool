@@ -6,12 +6,11 @@ import BookingForm from "../components/BookingForm";
 import type { Resource } from "../lib/types";
 import { ArrowLeft, ChefHat } from "lucide-react";
 import Link from "next/link";
+import Header from "../components/Header";
 
 export default function BookAResourcePage() {
   const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
 
-import Header from "../components/Header";
-// ...
   return (
     <div className="min-h-screen bg-gray-100">
       <Header>
@@ -23,7 +22,6 @@ import Header from "../components/Header";
           Back to Dashboard
         </Link>
       </Header>
-// ...
       <main className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex flex-col md:flex-row gap-8">
           <div className="md:w-1/3">
