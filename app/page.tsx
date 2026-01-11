@@ -82,7 +82,7 @@ import Header from "./components/Header";
               </p>
               <Link
                 href="/my-bookings"
-                className="inline-block w-full text-center px-6 py-3 bg-black text-white font-semibold rounded-lg hover:bg-gray-800 transition"
+                className="inline-block w-full text-center px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition"
               >
                 View My Bookings
               </Link>
