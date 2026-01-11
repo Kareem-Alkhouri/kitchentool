@@ -24,7 +24,7 @@ export default function MyBookingsPage() {
     setLoading(false);
 
     if (allBookings.filter((b) => b.studentId === u.id).length === 0) {
-      router.push("/book-a-resource");
+      router.push("/");
     }
   }, [router]);
 
