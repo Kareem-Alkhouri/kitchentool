@@ -108,7 +108,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-500"
         />
       </div>
 
@@ -132,7 +132,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                 }}
                 className={`border rounded-lg px-4 py-3 transition ${
                 active
-                ? "border-indigo-500 bg-indigo-50 text-black"
+                ? "border-gray-500 bg-gray-50 text-black"
                 : "border-gray-300 text-gray-900 hover:bg-gray-50"
             }`}
 
@@ -152,7 +152,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
             value={customMin}
             onChange={(e) => setCustomMin(e.target.value.replace(/[^\d]/g, ""))}
             placeholder="e.g., 25"
-            className="flex-1 border border-gray-300 text-black rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="flex-1 border border-gray-300 text-black rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-500"
           />
         </div>
       </div>
@@ -196,7 +196,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                   title={disabled ? (isBooked ? "Already booked" : isPast ? "Past time" : "Does not fit duration") : toLabel(t)}
                   className={`border rounded-lg px-4 py-3 transition ${
                     active
-                      ? "border-indigo-500 bg-indigo-50 text-black"
+                      ? "border-gray-500 bg-gray-50 text-black"
                       : disabled
                       ? "border-gray-200 text-gray-400 cursor-not-allowed bg-gray-50"
                       : "border-gray-300 text-black hover:bg-gray-50"
@@ -243,8 +243,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
                   }
                 }
               }}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+                              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-500"            />
             <span className="text-sm text-gray-500">(HH:MM)</span>
           </div>
         </div>
@@ -299,7 +298,7 @@ export default function BookingForm({ resource }: { resource: Resource }) {
               setToast("Booking saved");
               setTimeout(() => router.push("/my-bookings"), 700);
             }}
-            className="px-4 py-2 bg-indigo-600 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-indigo-700 transition"
+            className="px-4 py-2 bg-black text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-800 transition"
           >
             Confirm booking
           </button>
