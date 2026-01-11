@@ -4,7 +4,7 @@ import { useState } from "react";
 import ResourceList from "../components/ResourceList";
 import BookingForm from "../components/BookingForm";
 import type { Resource } from "../lib/types";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChefHat } from "lucide-react";
 import Link from "next/link";
 
 export default function BookAResourcePage() {
@@ -12,11 +12,15 @@ export default function BookAResourcePage() {
 
   return (
     <div className="min-h-screen bg-gray-100">
-      <header className="bg-white border-b border-gray-200 px-6 py-4">
-        <div className="max-w-7xl mx-auto">
+      <header className="bg-white shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <ChefHat className="w-8 h-8 text-blue-600" />
+            <h1 className="text-2xl font-bold text-gray-900">KitchenPeace</h1>
+          </div>
           <Link
             href="/"
-            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition"
+            className="flex items-center gap-2 text-blue-600 hover:text-blue-800 transition"
           >
             <ArrowLeft className="w-5 h-5" />
             Back to Dashboard
