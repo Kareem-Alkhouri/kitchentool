@@ -24,7 +24,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-gray-100 flex flex-col justify-center items-center">
       <div className="text-center mb-8">
         <div className="flex items-center justify-center gap-4 mb-4">
-          <ChefHat className="w-12 h-12 text-blue-600" />
+          <ChefHat className="w-12 h-12 text-black" />
           <h1 className="text-4xl font-bold text-gray-900">KitchenPeace</h1>
         </div>
         <p className="text-lg text-gray-600">Sign in to book and manage kitchen resources.</p>

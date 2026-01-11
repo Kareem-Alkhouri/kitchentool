@@ -158,12 +158,12 @@ export default function MyBookings({ student, bookings, allBookings, onCancelBoo
       <header className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <ChefHat className="w-8 h-8 text-blue-600" />
+            <ChefHat className="w-8 h-8 text-black" />
             <h1 className="text-2xl font-bold text-gray-900">KitchenPeace</h1>
           </div>
           <Link
             href="/"
-            className="flex items-center gap-2 text-blue-600 hover:text-blue-800 transition"
+            className="flex items-center gap-2 text-black hover:text-blue-800 transition"
           >
             <ArrowLeft className="w-5 h-5" />
             Back to Dashboard
