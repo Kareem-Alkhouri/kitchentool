@@ -59,6 +59,60 @@ body {
   opacity: 1;
 }
 
+.btn-shield {
+  position: relative;
+}
+
+.btn-shield::before,
+.btn-shield::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(236, 72, 153, 0.6);
+  opacity: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.btn-shield::after {
+  background: rgba(59, 130, 246, 0.6);
+}
+
+.btn-shield:active::before {
+  left: 20px;
+  animation: repel-left 0.5s ease;
+}
+
+.btn-shield:active::after {
+  right: 20px;
+  animation: repel-right 0.5s ease;
+}
+
+@keyframes repel-left {
+  0% {
+    opacity: 0.9;
+    transform: translate(0, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-25px, -50%) scale(0.6);
+  }
+}
+
+@keyframes repel-right {
+  0% {
+    opacity: 0.9;
+    transform: translate(0, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(25px, -50%) scale(0.6);
+  }
+}
+
 .logo-glow svg {
   animation: logo-float 6s ease-in-out infinite;
 }

@@ -55,7 +55,7 @@ export default function Home() {
             {user && (
               <button
                 type="button"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold btn-minimal text-rose-700"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold btn-minimal btn-shield text-rose-700"
                 aria-live="polite"
               >
                 <span className="animate-pulse text-yellow-500">⚡</span>
